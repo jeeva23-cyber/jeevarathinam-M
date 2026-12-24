@@ -11,7 +11,7 @@ const PORTFOLIO_CONFIG = {
 
   // Personal links (leave "" to keep the button hidden)
   resumeUrl: "",
-  githubUrl: "",
+  githubUrl: "https://github.com/jeeva23-cyber",
   linkedinUrl: "",
 
   // Project links keyed by each project card's data-project attribute
@@ -31,8 +31,11 @@ const PORTFOLIO_CONFIG = {
   },
 };
 
+const THEME_STORAGE_KEY = "portfolio_theme";
+
 document.addEventListener("DOMContentLoaded", () => {
   initFooterYear();
+  initThemeToggle();
   initProfilePhoto();
   initConfiguredLinks();
   initMobileMenu();
@@ -44,6 +47,67 @@ function initFooterYear() {
   const yearEl = document.getElementById("footer-year");
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
+  }
+}
+
+function initThemeToggle() {
+  const toggleBtn = document.getElementById("theme-toggle");
+  const iconEl = document.getElementById("theme-icon");
+  const labelEl = document.getElementById("theme-label");
+  const root = document.documentElement;
+  if (!toggleBtn || !iconEl || !labelEl) return;
+
+  const getSystemTheme = () =>
+    window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
+      ? "light"
+      : "dark";
+
+  const getSavedTheme = () => {
+    try {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      return saved === "light" || saved === "dark" ? saved : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const applyTheme = (theme) => {
+    root.setAttribute("data-theme", theme);
+    const isLight = theme === "light";
+    toggleBtn.setAttribute("aria-pressed", String(isLight));
+    toggleBtn.setAttribute(
+      "aria-label",
+      isLight ? "Switch to dark mode" : "Switch to light mode"
+    );
+    iconEl.textContent = isLight ? "☾" : "☀";
+    labelEl.textContent = isLight ? "Dark" : "Light";
+  };
+
+  applyTheme(getSavedTheme() || getSystemTheme());
+
+  toggleBtn.addEventListener("click", () => {
+    const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    const next = current === "light" ? "dark" : "light";
+    applyTheme(next);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  });
+
+  if (window.matchMedia) {
+    const mq = window.matchMedia("(prefers-color-scheme: light)");
+    const onSystemChange = (event) => {
+      if (!getSavedTheme()) {
+        applyTheme(event.matches ? "light" : "dark");
+      }
+    };
+    if (mq.addEventListener) {
+      mq.addEventListener("change", onSystemChange);
+    } else if (mq.addListener) {
+      mq.addListener(onSystemChange);
+    }
   }
 }
 

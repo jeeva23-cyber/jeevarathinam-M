@@ -4,11 +4,18 @@ A clean, responsive one-page portfolio website built using only **HTML**, **CSS*
 
 ## Files
 
-- `index.html` — Semantic page structure and portfolio content
-- `style.css` — Mobile-first dark navy space/electronics theme with cyan accent
-- `script.js` — `PORTFOLIO_CONFIG` link/photo configuration, mobile menu, active nav highlighting, and fade-in observer
+- `index.html` — Semantic HTML5 page structure (`header`, `nav`, `main`, `section`, `article`, `footer`) and portfolio content
+- `style.css` — Mobile-first CSS3 stylesheet with Light/Dark CSS custom properties, CSS Grid, Flexbox, and `clamp()` typography
+- `script.js` — `PORTFOLIO_CONFIG` link/photo configuration, system-aware Light/Dark `localStorage` persistence, mobile menu, active nav highlighting, and fade-in observer
 - `assets/` — Place your profile image at `assets/photo.jpg` (case-sensitive)
 - `.nojekyll` — Allows GitHub Pages to serve files directly without Jekyll processing
+
+## CSS3 & Responsive Architecture
+
+- **CSS Grid:** Used for two-dimensional section layouts across **Hero** (`.hero-grid`), **About** (`.two-col-grid`), **Education** (`.timeline-list`), **Skills** (`.three-col-grid`), and **Projects** (`.three-col-grid`), expanding from 1 column on phones to 2 columns on tablets and 3 columns on desktop.
+- **Flexbox:** Used for horizontal and vertical alignment inside the sticky navbar (`.nav-container`, `.nav-links`, `.nav-controls`), action button groups (`.hero-actions`, `.project-links`, `.contact-actions`), skill chip lists (`.chip-list`), card layouts (`.card`, `.card-top`), and the footer (`.footer-inner`).
+- **Mobile-First Media Queries:** Base rules target phones (`360px+`), with progressive `min-width` breakpoints at `@media (min-width: 600px)` for tablets and `@media (min-width: 1024px)` for desktop navigation and multi-column grids.
+- **CSS Custom Properties (Light/Dark Mode):** Theme colors (`--bg`, `--bg-card`, `--text`, `--text-muted`, `--border`, `--accent`, etc.) are defined under `:root` / `[data-theme="dark"]` and `[data-theme="light"]`, paired with fluid `clamp()` font sizes and spacing tokens.
 
 ## How to Run Locally
 
